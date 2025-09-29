@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-primary: 0 74 173; /* #004aad */
+    --color-secondary: 222 156 41; /* #de9c29 */
+    --pixel-size: 4px;
+  }
+
+  body {
+    @apply bg-gray-900 text-white;
+    font-family: "Press Start 2P", system-ui, sans-serif;
+    image-rendering: pixelated;
+  }
+
+  /* Custom pixel font loading */
+  @font-face {
+    font-family: "Press Start 2P";
+    src: url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+    font-display: swap;
+  }
+}
+
+/* Pixelated border utility */
+.pixel-borders {
+  box-shadow: 0 calc(var(--pixel-size) * -1) 0 0 rgb(var(--color-primary)),
+    0 var(--pixel-size) 0 0 rgb(var(--color-primary)),
+    calc(var(--pixel-size) * -1) 0 0 0 rgb(var(--color-primary)),
+    var(--pixel-size) 0 0 0 rgb(var(--color-primary));
+}
+
+/* Pixelated animation keyframes */
+@keyframes pixel-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--pixel-size) * -2));
+  }
+}
+
+.pixel-bounce {
+  animation: pixel-bounce 0.5s ease-in-out infinite;
+}
+
+@keyframes pixel-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pixel-flash {
+  animation: pixel-flash 0.8s steps(2) infinite;
+}
